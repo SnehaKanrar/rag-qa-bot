@@ -15,9 +15,14 @@ st.caption("Ask questions about your uploaded documents — answers are grounded
 
 with st.sidebar:
     st.header("Setup")
-    api_key_input = st.text_input("Groq API Key", type="password", help="Get a free key at https://console.groq.com/keys")
-    if api_key_input:
-        os.environ["GROQ_API_KEY"] = api_key_input
+    default_key = st.secrets.get("GROQ_API_KEY", "") if hasattr(st, "secrets") else ""
+    if default_key:
+        os.environ["GROQ_API_KEY"] = default_key
+        st.success("API key loaded from app secrets.")
+    else:
+        api_key_input = st.text_input("Groq API Key", type="password", help="Get a free key at https://console.groq.com/keys")
+        if api_key_input:
+            os.environ["GROQ_API_KEY"] = api_key_inputs
     st.markdown("---")
     st.markdown("**How this works:**\n1. Your question is embedded\n2. Most relevant document chunks are retrieved\n3. Those chunks + your question are sent to the LLM\n4. Answer is generated with sources cited")
 
